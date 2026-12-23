@@ -1,0 +1,17 @@
+<nav class="site-sidebar">
+    <ul class="nav-list">
+        <li>
+            <a href="{% url 'core:home' %}" class="nav-link">Главная</a>
+        </li>
+        {% if perms.documents.view_document %}
+        <li>
+            <a href="#" class="nav-link">Документы</a>
+        </li>
+        {% endif %}
+        {% if perms.search.view_search %}
+        <li>
+            <a href="#" class="nav-link">Поиск</a>
+        </li>
+        {% endif %}
+    </ul>
+</nav>

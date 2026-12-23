@@ -1,12 +1,27 @@
 @echo off
+setlocal enabledelayedexpansion
 
-set ifile=.gitignore
+set "GITIGNORE=.gitignore"
+
 if not exist ".git\" (
-  git init
-  if not exist "%ifile%" (
-    echo .venv/>> %ifile%
-    echo /.env>> %ifile%
-    echo **/*.log>> %ifile%
-    echo git initialased
-  )
+    git init
+    echo Инициализирован Git-репозиторий
+) else (
+    echo Git-репозиторий уже существует
 )
+
+if not exist "%GITIGNORE%" (
+    (
+        echo __pycache__/
+        echo *.py[cod]
+        echo *$py.class
+        echo .venv/
+        echo /.env
+        echo **/*.log
+    ) > "%GITIGNORE%"
+    echo Создан %GITIGNORE%
+) else (
+    echo %GITIGNORE% уже существует, пропуск
+)
+
+endlocal

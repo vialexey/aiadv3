@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AiAdv3{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+
+</head>
+<body>
+    {% include 'partials/_header.html' %}
+
+    <div class="layout">
+        <aside class="sidebar">
+            {% include 'partials/_sidebar.html' %}
+        </aside>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+
+        <aside class="actions">
+            {% block actions %}{% endblock %}
+        </aside>
+    </div>
+
+    {% include 'partials/_footer.html' %}
+</body>
+</html>
