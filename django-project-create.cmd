@@ -1,0 +1,1 @@
+.venv\scripts\django-admin startproject config .
