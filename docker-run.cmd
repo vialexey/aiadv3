@@ -1,1 +1,1 @@
-start cmd /k docker compose up
+start /d ".\" cmd /k docker compose up
