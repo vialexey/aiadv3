@@ -1,0 +1,68 @@
+import environ
+
+# Инициализация environ и чтение .env
+env = environ.Env()
+environ.Env.read_env(BASE_DIR / ".env")
+
+#INSTALLED_APPS = [
+#    "django_daisy",
+#    "django.contrib.humanize",
+
+DAISY_SETTINGS = {
+    "DEFAULT_THEME": "light",
+    "DEFAULT_THEME_DARK": "dark",
+    "SHOW_THEME_SELECTOR": True,
+    #"LOAD_FULL_STYLES": True, # load full library themes
+    "THEME_LIST": [
+        {"name": "Light", "value": "light"},
+        {"name": "Dark", "value": "dark"},
+        {"name": "Corporate", "value": "corporate"},
+        {"name": "Luxury", "value": "luxury"},
+    ],
+}
+
+
+DATABASES = {
+    "default": {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env("DATABASE_NAME"),
+        "USER": env("DATABASE_USER"),
+        "PASSWORD": env("DATABASE_PASSWORD"),
+        "HOST": env("DATABASE_HOST", default="localhost"),
+        "PORT": env("DATABASE_PORT"),
+    }
+}
+
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "{levelname} {asctime} {module} {message}",
+            "style": "{",
+        },
+    },
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "verbose",
+        },
+        "file": {
+            "class": "logging.FileHandler",
+            "filename": BASE_DIR / env("LOGFILE_NAME"),
+            "formatter": "verbose",
+        },
+    },
+    "root": {
+        "handlers": ["console", "file"],
+        "level": "INFO",
+    },
+    "loggers": {
+        "django.server": {
+            "handlers": ["console", "file"],
+            "level": "INFO",
+            "propagate": False,
+        },
+    },
+}

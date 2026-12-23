@@ -3,3 +3,4 @@ django>=6.1
 django-environ
 pgvector
 psycopg[binary]
+django-daisy
