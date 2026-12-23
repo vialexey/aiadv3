@@ -1,10 +1,11 @@
 {% extends "base.html" %}
 
-{% block title %}Главная — AiAdv3{% endblock %}
+{% block title %}{{ block.super }}{% endblock %}
 
 {% block content %}
     <h1>Добро пожаловать в AiAdv3</h1>
     <p>Это главная страница. Здесь будет обзор ваших приложений.</p>
+    <a href="#" class="btn">Начать работу</a>
 {% endblock %}
 
 {% block actions %}

@@ -74,5 +74,16 @@ LOGGING = {
         "DIRS": [BASE_DIR / "templates"],
 #        "APP_DIRS": True,
 #        # ...
+#        "OPTIONS": {
+#            # ...
+             "builtins": [
+                "lucide.templatetags.lucide",
+             ],
+#         },
 #    },
 #]
+
+
+#STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]

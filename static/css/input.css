@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@source "../../templates/**/*.html";
+@source "../../apps/**/templates/**/*.html";
+@plugin "./daisyui.mjs" {
+  themes: all;
+}
+
+/*  #corporate --default, dark --prefersdark, light, luxury; */
+
+.my-custom-button {
+    background-color: var(--color-primary);
+    color: var(--color-primary-content);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-field);
+}

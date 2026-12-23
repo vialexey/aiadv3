@@ -3,6 +3,31 @@
         <a href="{% url 'core:home' %}" class="brand">AiAdv3</a>
     </div>
     <div class="header-right">
-        <a href="/aiadv3-admin/" class="header-link">Админка</a>
+
+        
+        <!-- <button onclick="nextTheme()" class="theme-toggle" aria-label="Сменить тему"title="">
+            {% lucide "sun" class="icon-sun" %}
+            {% lucide "moon" class="icon-moon" %}
+        </button> -->
+
+        <div class="dropdown dropdown-end">
+            <div tabindex="0" role="button" class="theme-dropdown-btn header-link theme-toggle" title="">
+                {% lucide "sun" class="icon-theme" %}/{% lucide "moon" class="icon-moon" %}
+            </div>
+            <ul tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 w-52 p-2 shadow-lg border border-base-300">
+                {% for theme in THEMES %}
+                <li>
+                    <a onclick="applyTheme('{{ theme }}')" class="theme-option text-base-content font-medium" data-theme-name="{{ theme }}">
+                        {{ theme }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <a href="/aiadv3-admin/" class="header-link">
+             {% lucide "settings" %}
+        </a>
+
     </div>
 </header>

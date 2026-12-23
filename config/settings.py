@@ -32,6 +32,8 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     "django_daisy",
     "django.contrib.humanize",
+    "lucide",
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -65,6 +67,10 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                "apps.core.context_processors.themes",
+            ],
+            "builtins": [
+                "lucide.templatetags.lucide",
             ],
         },
     },
@@ -138,17 +144,28 @@ env = environ.Env()
 environ.Env.read_env(BASE_DIR / ".env")
 
 DAISY_SETTINGS = {
-    "DEFAULT_THEME": "light",
+    "DEFAULT_THEME": "corporate",
     "DEFAULT_THEME_DARK": "dark",
     "SHOW_THEME_SELECTOR": True,
     "LOAD_FULL_STYLES": True,
-    "THEME_LIST": [
-        {"name": "Light", "value": "light"},
-        {"name": "Dark", "value": "dark"},
-        {"name": "Corporate", "value": "corporate"},
-        {"name": "Luxury", "value": "luxury"},
-    ],
+    #"THEME_LIST": [
+    #    {"name": "Light", "value": "light"},
+    #    {"name": "Dark", "value": "dark"},
+    #    {"name": "Corporate", "value": "corporate"},
+    #    {"name": "Luxury", "value": "luxury"},
+    #],
 }
+DAISY_THEMES = [
+    "corporate", "dark", "light", "forest", "bumblebee", "dracula", "nord",
+
+#    "light", "dark", "cupcake", "bumblebee", "emerald", "corporate",
+#    "synthwave", "retro", "cyberpunk", "valentine", "halloween",
+#    "garden", "forest", "aqua", "lofi", "pastel", "fantasy",
+#    "wireframe", "black", "luxury", "dracula", "cmyk", "autumn",
+#    "business", "acid", "lemonade", "night", "coffee", "winter",
+#    "dim", "nord", "sunset", "caramellatte", "abyss", "silk",
+]
+
 
 DATABASES = {
     "default": {
