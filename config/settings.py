@@ -138,25 +138,24 @@ MAILERS = {
 }
 
 
-# va
-import environ
-env = environ.Env()
-environ.Env.read_env(BASE_DIR / ".env")
+
+# CUSTOMS SETTINGS
 
 DAISY_SETTINGS = {
     "DEFAULT_THEME": "corporate",
     "DEFAULT_THEME_DARK": "dark",
     "SHOW_THEME_SELECTOR": True,
     "LOAD_FULL_STYLES": True,
-    #"THEME_LIST": [
-    #    {"name": "Light", "value": "light"},
-    #    {"name": "Dark", "value": "dark"},
-    #    {"name": "Corporate", "value": "corporate"},
-    #    {"name": "Luxury", "value": "luxury"},
-    #],
+    "THEME_LIST": [
+        {"name": "Light", "value": "light"},
+        {"name": "Dark", "value": "dark"},
+        {"name": "Corporate", "value": "corporate"},
+        {"name": "Luxury", "value": "luxury"},
+    ],
 }
 DAISY_THEMES = [
-    "corporate", "dark", "light", "forest", "bumblebee", "dracula", "nord",
+    #"corporate", "dark", "light", "forest", "bumblebee", "dracula", "nord",
+    "corporate", "dark", "cmyk", "dracula", "lemonade", "halloween", "garden",
 
 #    "light", "dark", "cupcake", "bumblebee", "emerald", "corporate",
 #    "synthwave", "retro", "cyberpunk", "valentine", "halloween",
@@ -166,6 +165,12 @@ DAISY_THEMES = [
 #    "dim", "nord", "sunset", "caramellatte", "abyss", "silk",
 ]
 
+# va
+import environ
+env = environ.Env()
+environ.Env.read_env(BASE_DIR / ".env")
+
+APP_NAME = env("APP_NAME")
 
 DATABASES = {
     "default": {

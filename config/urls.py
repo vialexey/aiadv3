@@ -20,6 +20,6 @@ from django.urls import path
 from django.urls import include
 
 urlpatterns = [
-    path('aiadv3-admin/', admin.site.urls),
+    path('adminka/', admin.site.urls),
     path("", include("apps.core.urls")),
 ]

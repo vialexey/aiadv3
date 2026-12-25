@@ -1,35 +1,49 @@
 <!DOCTYPE html>
 {% load static %}
-<html data-theme="corporate">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html data-theme="garden" class=" bg-base-100 text-base-content">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}{% endblock %}</title>
+        <!-- <link rel="stylesheet" href="{% static 'css/app.css' %}"> -->
+        <link rel="stylesheet" href="{% static 'css/output.css' %}">
+        
+        <script src="{% static 'js/resizer.js' %}"></script>
 
-    <title>{% block title %}aiUBK{% endblock %}</title>
+    </head>
+
+    <body class="min-h-screen flex flex-col">
+        <header class="bg-base-300 sticky top-0 z-20">
+            {% block header %}{% include 'partials/_header.html' %}{% endblock %}
+        </header>
     
-    <link rel="stylesheet" href="{% static 'css/app.css' %}">
-    <link rel="stylesheet" href="{% static 'css/output.css' %}">
+        <!-- Основная область: flex-контейнер для 3 колонок -->
+        <main class="flex flex-1 min-w-0 overflow-hidden">
+            <aside id="left" class="bg-base-200 p-4 overflow-auto shrink-0" style="width: 16rem;">
+                {% block left %}{% include 'core/left.html' %}{% endblock %}
+            </aside>
+            <div id="left-resizer" class="w-1 shrink-0 cursor-col-resize bg-base-300 hover:bg-primary">
+            </div>
 
-    <script src="{% static 'js/theme.js' %}"></script>
-    
-</head>
-<body>
-    {% include 'partials/_header.html' %}
-
-    <div class="layout">
-        <aside class="sidebar">
-            {% include 'partials/_sidebar.html' %}
-        </aside>
-
-        <main class="content">
-            {% block content %}{% endblock %}
+            <div class="p-4 flex-1 min-w-0">
+                {% block content %}{% endblock %}
+            </div>
+            
+            <div id="right-resizer" class="w-1 shrink-0 cursor-col-resize bg-base-300 hover:bg-primary">
+            </div>
+            <aside id="right" class="bg-base-200 p-4 overflow-auto shrink-0" style="width: 26rem;">
+                {% block right %}{% include 'core/right.html' %}{% endblock %}
+            </aside>
         </main>
-
-        <aside class="actions">
-            {% block actions %}{% endblock %}
-        </aside>
-    </div>
-
-    {% include 'partials/_footer.html' %}
-</body>
+    
+        <footer class="bg-base-200 text-base-content/70">
+            <div class="max-w-7xl mx-auto px-4 py-4 text-sm text-center">
+                {% block footer %}&copy; Dec 2026{% endblock %}
+            </div>
+        </footer>
+        <script>
+            makeResizable(document.getElementById('left-resizer'), document.getElementById('left'), 1);
+            makeResizable(document.getElementById('right-resizer'), document.getElementById('right'), -1);
+        </script>
+    </body>
 </html>

@@ -1,14 +1,23 @@
 {% extends "base.html" %}
-
-{% block title %}{{ block.super }}{% endblock %}
-
+{% block title %}{{ title }}{% endblock %}
 {% block content %}
-    <h1>Добро пожаловать в AiAdv3</h1>
-    <p>Это главная страница. Здесь будет обзор ваших приложений.</p>
-    <a href="#" class="btn">Начать работу</a>
-{% endblock %}
 
-{% block actions %}
-    <h3>Действия</h3>
-    <a href="#" class="btn">Начать работу</a>
+<h1>Добро пожаловать, вы на странице {{title}}</h1>
+<p>Это главная страница. Здесь будет обзор ваших приложений.</p>
+<div class="bg-base-200 rounded-lg shadow p-6">
+    <h1 class="text-2xl font-bold mb-4">Заголовок страницы</h1>
+    <p class="text-base-content/70 leading-relaxed">
+        Основной контент страницы. Здесь может быть текст, таблицы,
+        формы или любой другой динамический контент.
+    </p>
+    <div class="flex gap-12 mt-4">
+        <a href="#" class="btn">Начать работу</a>
+        <button class="btn btn-primary">One</button>
+        <button class="btn btn-secondary">Two</button>
+        <button class="btn btn-three">Three</button>
+        <button class="btn btn-accent">Accent</button>
+        <button class="btn btn-accent btn-outline">Accent-Ouline</button>
+    </div>
+</div>
+
 {% endblock %}

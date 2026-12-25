@@ -1,0 +1,14 @@
+<div class="dropdown dropdown-end">
+        <div tabindex="0" class="flex cursor-pointer theme-dropdown-btn header-link theme-toggle" title="">
+            {% lucide "sun" class="icon-sun" %}{% lucide "moon" class="icon-moon" %}
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 p-2 shadow-lg border border-base-300">
+            {% for theme in THEMES %}
+            <li>
+                <a onclick="applyTheme('{{ theme }}')" class="theme-option text-base-content" data-theme-name="{{ theme }}">
+                    {%lucide "swatch-book" size=14%}{{ theme }}
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+</div>

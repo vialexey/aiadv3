@@ -1,33 +1,13 @@
-<header class="site-header">
-    <div class="header-left">
-        <a href="{% url 'core:home' %}" class="brand">AiAdv3</a>
+{% load static %}
+
+<div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+    <div class="flex text-2xl font-bold items-center">{%lucide "atom" size=32%}via</div>
+    <nav class="hidden md:flex text-md gap-4 font-bold items-center">
+        {% include 'partials/_menu.html' %}
+    </nav>
+    <div clas="">
+        {% include 'partials/_control.html' %}
     </div>
-    <div class="header-right">
+</div>
 
-        
-        <!-- <button onclick="nextTheme()" class="theme-toggle" aria-label="Сменить тему"title="">
-            {% lucide "sun" class="icon-sun" %}
-            {% lucide "moon" class="icon-moon" %}
-        </button> -->
-
-        <div class="dropdown dropdown-end">
-            <div tabindex="0" role="button" class="theme-dropdown-btn header-link theme-toggle" title="">
-                {% lucide "sun" class="icon-theme" %}/{% lucide "moon" class="icon-moon" %}
-            </div>
-            <ul tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-50 w-52 p-2 shadow-lg border border-base-300">
-                {% for theme in THEMES %}
-                <li>
-                    <a onclick="applyTheme('{{ theme }}')" class="theme-option text-base-content font-medium" data-theme-name="{{ theme }}">
-                        {{ theme }}
-                    </a>
-                </li>
-                {% endfor %}
-            </ul>
-        </div>
-
-        <a href="/aiadv3-admin/" class="header-link">
-             {% lucide "settings" %}
-        </a>
-
-    </div>
-</header>
+<script src="{% static 'js/theme.js' %}"></script>

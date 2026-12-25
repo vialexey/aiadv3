@@ -1,0 +1,19 @@
+<div class="hidden md:flex gap-3">
+   {% include 'partials/_control_theme.html' %}
+    <div class="">
+        <a href="/adminka/">{% lucide "settings" %}</a>
+    </div>
+</div>
+
+<div class="block md:hidden">
+    <div class="dropdown dropdown-end">
+        <div tabindex="0" role="button" class="btn btn-ghost cursor-pointer">
+            {% lucide "menu" %}
+        </div>
+        <ul tabindex="0" class="dropdown-content menu bg-base-100 text-base-content rounded-box z-10 p-2 shadow">
+            <li>{% include 'partials/_menu.html' %}</li>
+            <li><div>{% include 'partials/_control_theme.html' %} темки</div></li>
+            <li><a href="{% url 'admin:index' %}">{% lucide "settings" %}админка</a></li>
+        </ul>
+    </div>
+</div>

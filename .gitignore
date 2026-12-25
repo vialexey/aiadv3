@@ -7,4 +7,5 @@ __pycache__/
 
 **/*.log
 backup/
-bin-tailwind/
+bin-tailwind/tailwindcss.exe
+
